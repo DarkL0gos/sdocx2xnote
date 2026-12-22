@@ -1,25 +1,27 @@
 # sdocx2xnote
 
-Консольный конвертер заметок Samsung Notes (`.sdocx`) в открытый формат XNotes (`.xnote`). Цель проекта — перенести рукописные заметки в XNotes с возможностью редактировать штрихи, изображения, текст и фон страниц.
+A command-line tool that converts Samsung Notes files (`.sdocx`) to the open XNotes format (`.xnote`). You can edit the imported pen strokes, images, text, and page backgrounds in XNotes.
 
-Проект основан на [sdocx](https://github.com/twangodev/sdocx). Внешний вид пера и линовки может отличаться от оригинала.
+The converter is based on [sdocx](https://github.com/twangodev/sdocx). Pen strokes and page rulings may look slightly different in XNotes.
 
-## Сборка
+## Build
 
-Понадобятся Rust 1.92 или новее и Cargo. Из корня репозитория выполните
+Install Rust 1.92 or later and Cargo. Run the following command from the repository root.
 
 ```sh
 cargo build --release --locked -p sdocx2xnote
 ```
 
-## Запуск
+## Usage
+
+Convert a note and save `Lecture notes.xnote` next to the original file.
 
 ```sh
-./target/release/sdocx2xnote "Конспект.sdocx"
+./target/release/sdocx2xnote "Lecture notes.sdocx"
 ```
 
-Рядом с исходным файлом появится `Конспект.xnote`. Чтобы выбрать страницы и указать имя результата, используйте
+To export selected pages to a different file, use `--pages` and `-o`.
 
 ```sh
-./target/release/sdocx2xnote "Конспект.sdocx" --pages 1,3-5 -o "Выдержки.xnote"
+./target/release/sdocx2xnote "Lecture notes.sdocx" --pages 1,3-5 -o Excerpts.xnote
 ```

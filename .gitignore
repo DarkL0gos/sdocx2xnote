@@ -24,3 +24,5 @@ __pycache__/
 /web/.wrangler/
 
 .idea/
+
+/PLAN.md
